@@ -1,18 +1,14 @@
-from .__init__ import CodeGenerator
+from sympy.core.cache import USE_CACHE
 
-# 初始化（加载三个模型，耗时较长）
-generator = CodeGenerator()
+from collaborative import CollaborativeCodeGenerator
 
-# 简单生成（只拿代码）
-code = generator.generate("写一个Python函数，计算圆的面积")
-print(code)
+# 初始化
+gen = CollaborativeCodeGenerator()
 
-# 批量生成
-prompts = [
-    "写一个快速排序",
-]
-
-for prompt in prompts:
-    code = generator.generate(prompt)
-    print(f"需求: {prompt}")
-    print(f"代码: {code}\n")
+# 获取完整中间结果（用于论文）
+result = gen.generate("写一个快速排序")
+print("开始进行结果分析：")
+print(result.requirements)  # 分析结果
+print("开始进行推理")
+print(result.selected_reasoning)  # 推理方案
+print(result.final_code)  # 最终代码
